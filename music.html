@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PopRocknB - Temukan Musik Favoritmu</title>
+    <link rel="icon" href="logoikon-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="music.css">
+</head>
+<body>
+    <!--Landing Page-->
+    <div id="landingPage" class="landing-container">
+        <div class="landing-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg imgclass="logo-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="hero-section">
+                <h1 class="hero-title" data-i18n="landing_title">Ayo cari lagu mu!</h1>
+                <p class="hero-subtitle" data-i18n="landing_subtitle">Jelajahi jutaan lagu dan temukan musik yang sesuai dengan selera Anda</p>
+                
+                <div class="cta-buttons">
+                    <button id="getStartedBtn" class="cta-btn primary" data-i18n="get_started">Mulai Sekarang</button>
+                    <button id="learnMoreBtn" class="cta-btn secondary" data-i18n="learn_more">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="feature">
+                    <div class="feature-icon">🎵</div>
+                    <h3 data-i18n="feature1_title">Koleksi Lengkap</h3>
+                    <p data-i18n="feature1_desc">Akses jutaan lagu dari berbagai genre dan era</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎧</div>
+                    <h3 data-i18n="feature2_title">Rekomendasi Personal</h3>
+                    <p data-i18n="feature2_desc">Dapatkan rekomendasi lagu yang sesuai dengan selera musikmu</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h3 data-i18n="feature3_title">Akses di Mana Saja</h3>
+                    <p data-i18n="feature3_desc">Dengarkan musik favoritmu di semua perangkat</p>
+                </div>
+            </div>
+            
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="id">Bahasa Indonesia</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Login -->
+    <div id="loginPage" class="auth-container" style="display: none;">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="id">Bahasa Indonesia</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="auth-box">
+            <button class="back-btn" id="backToLandingFromLogin">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            
+            <h1 class="auth-title" data-i18n="welcome">Welcome</h1>
+            <p class="auth-subtitle" data-i18n="login_subtitle">Login untuk menemukan lagu favoritmu!</p>
+            
+            <div class="form-group">
+                <label for="loginEmail" data-i18n="email">Email</label>
+                <input type="email" id="loginEmail" data-i18n-placeholder="email_placeholder">
+                <div class="error-message" id="loginEmailError" data-i18n="email_error">Email tidak valid</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword" data-i18n="password">Password</label>
+                <input type="password" id="loginPassword" data-i18n-placeholder="password_placeholder">
+                <div class="error-message" id="loginPasswordError" data-i18n="password_error">Password harus minimal 6 karakter</div>
+            </div>
+            
+            <button id="loginBtn" class="auth-btn" data-i18n="login">Login</button>
+            
+            <div class="divider">
+                <span data-i18n="or"></span>
+            </div>
+            
+            <button class="spotify-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-2-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                <span data-i18n="login_spotify">Login With Spotify</span>
+            </button>
+            
+            <div class="auth-link">
+                <span data-i18n="no_account">Tidak punya akun?</span> <a href="#" id="goToSignupLink" data-i18n="signup">Daftar</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman Daftar -->
+    <div id="signupPage" class="auth-container" style="display: none;">
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="id">Bahasa Indonesia</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="auth-box">
+            <button class="back-btn" id="backToLandingFromSignup">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            
+            <h1 class="auth-title" data-i18n="create_account">Buat Akun Baru</h1>
+            <p class="auth-subtitle" data-i18n="signup_subtitle">Daftar untuk mulai menjelajahi dunia musik</p>
+            
+            <div class="form-group">
+                <label for="signupName" data-i18n="full_name">Nama Lengkap</label>
+                <input type="text" id="signupName" data-i18n-placeholder="name_placeholder">
+                <div class="error-message" id="signupNameError" data-i18n="name_error">Nama harus diisi</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupEmail" data-i18n="email">Email</label>
+                <input type="email" id="signupEmail" data-i18n-placeholder="email_placeholder">
+                <div class="error-message" id="signupEmailError" data-i18n="email_error">Email tidak valid</div>
+            </div>
+
+            <div class="form-group">
+                <label for="signupUsername" data-i18n="userName">Buat Username</label>
+                <input type="text" id="signupUsername" data-i18n-placeholder="username_placeholder">
+                <div class="error-message" id="signupUsernameError" data-i18n="username_error">Username belum di isi</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupPassword" data-i18n="password">Password</label>
+                <input type="password" id="signupPassword" data-i18n-placeholder="password_signup_placeholder">
+                <div class="error-message" id="signupPasswordError" data-i18n="password_error">Password harus minimal 6 karakter</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupConfirmPassword" data-i18n="confirm_password">Konfirmasi Password</label>
+                <input type="password" id="signupConfirmPassword" data-i18n-placeholder="confirm_password_placeholder">
+                <div class="error-message" id="signupConfirmPasswordError" data-i18n="confirm_password_error">Password tidak cocok</div>
+            </div>
+            
+            <button id="signupBtn" class="auth-btn" data-i18n="signup">Daftar</button>
+            
+            <div class="divider">
+                <span data-i18n="or"></span>
+            </div>
+            
+            <button class="spotify-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-2-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                <span data-i18n="signup_spotify">Daftar With Spotify</span>
+            </button>
+            
+            <div class="auth-link">
+                <span data-i18n="have_account">Sudah punya akun?</span> <a href="#" id="goToLoginLink" data-i18n="login">Login</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman Utama -->
+    <div id="mainPage" class="main-container" style="display: none;">
+        <nav class="navbar">
+            <div class="logo">
+                <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-2-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                PopRocknB
+            </div>
+
+            <div class="center-nav">
+                <div class="nav-links">
+                    <a href="#" class="active" data-i18n="home">Home</a>
+                    <a href="#" data-i18n="recommend">Recommend</a>
+                    <a href="#" data-i18n="playlist">Playlist</a>
+                    <a href="#" data-i18n="history">History</a>
+                </div>
+
+                <div class="search-bar">
+                    <svg class="search-icon" width="16" height="16" ...></svg>
+                    <input type="text" data-i18n-placeholder="search_placeholder">
+                </div>
+            </div>
+
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+            </div>
+            <!--<div class="centre-nav"></div>
+            <div class="nav-links">
+                <a href="#" class="active" data-i18n="home">Home</a>
+                <a href="#" data-i18n="recommend">Recommend</a>
+                <a href="#" data-i18n="playlist">Playlist</a>
+                <a href="#" data-i18n="history">History</a>
+            </div>
+            <div class="search-bar">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" data-i18n-placeholder="search_placeholder">
+            </div>
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+            </div>-->
+        </nav>
+        
+        <div class="content">
+            <div class="home-hero-section">
+                <h1 class="album-title">THREE CHEERS FOR SWEET REVENGE</h1>
+                
+                <div class="song-list">
+                    <div class="song-item" data-song="Helena" data-artist="My Chemical Romance">
+                        <div class="song-info">
+                            <div class="song-title">Helena</div>
+                            <div class="song-artist">My Chemical Romance</div>
+                        </div>
+                        <button class="play-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="song-item" data-song="Gabriela" data-artist="KATSEYE">
+                        <div class="song-info">
+                            <div class="song-title">Gabriela</div>
+                            <div class="song-artist">KATSEYE</div>
+                        </div>
+                        <button class="play-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="song-item" data-song="When Did You Get Hot?" data-artist="Sabrina Carpenter">
+                        <div class="song-info">
+                            <div class="song-title">When Did You Get Hot?</div>
+                            <div class="song-artist">Sabrina Carpenter</div>
+                        </div>
+                        <button class="play-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="featured-section">
+                <h2 class="section-title" data-i18n="discover_title">Temukan Semua Lagu, Album, dan Penyanyi</h2>
+                <p class="featured-text" data-i18n="discover_subtitle">Dengan genre yang sesuai dengan selera Anda</p>
+                
+                <div class="song-list">
+                    <div class="featured-song" data-song="Die with a Smile" data-artist="Lady Gaga & Bruno Mars">
+                        <div class="featured-song-info">
+                            <div class="song-title">Die with a Smile</div>
+                            <div class="song-artist">Lady Gaga & Bruno Mars</div>
+                        </div>
+                        <button class="play-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Player Bar -->
+        <div class="player-bar">
+            <div class="player-info">
+                <div class="player-album-art"></div>
+                <div class="player-details">
+                    <div class="song-title" id="nowPlayingTitle" data-i18n="select_song">Pilih lagu untuk diputar</div>
+                    <div class="song-artist" id="nowPlayingArtist">-</div>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="play-pause" id="playPauseBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+                <button class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+                <button class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="player-progress">
+                <span class="time" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <span class="time" id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="">
+
+        </div>
+    </div>
+
+    <script src="music.js"></script>
+</body>
+</html>
